@@ -4,9 +4,8 @@ An AI-powered retinal image classification system that uses deep learning and tr
 
 ## Live Demo
 
-🚀 **Try the application:** [PASTE YOUR STREAMLIT APP URL HERE]
-
-📂 **GitHub Repository:** [Diabetic Retinopathy Detection](https://github.com/Madhumitha-Anand/Diabetic_Retinopathy_Detection)
+**Try the application:** (https://diabeticretinopathyydetection.streamlit.app/)
+**GitHub Repository:** [Diabetic Retinopathy Detection](https://github.com/Madhumitha-Anand/Diabetic_Retinopathy_Detection)
 
 ---
 
