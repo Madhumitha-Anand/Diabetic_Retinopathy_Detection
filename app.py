@@ -13,6 +13,7 @@ MODEL_URL = "https://drive.google.com/uc?export=download&id=14hGLy9qvdPb5_XMYvD0
 IMG_SIZE = 224
 CLASS_NAMES = ["DR", "No_DR"]
 
+# Page configuration
 st.set_page_config(
     page_title="Diabetic Retinopathy Detection",
     page_icon="🩺",
@@ -22,28 +23,35 @@ st.set_page_config(
 st.title("🩺 Diabetic Retinopathy Detection")
 st.write("Upload a retinal fundus image to check for diabetic retinopathy.")
 
-# Download and load model
+# Download and load trained model
 @st.cache_resource
 def load_model():
+
     if not os.path.exists(MODEL_PATH):
         with st.spinner("Downloading trained model..."):
+
             output = gdown.download(
                 MODEL_URL,
                 MODEL_PATH,
-                quiet=False,
-                fuzzy=True
+                quiet=False
             )
 
         if output is None or not os.path.exists(MODEL_PATH):
-            raise RuntimeError("Model download failed. Check your Google Drive link.")
+            raise RuntimeError(
+                "Model download failed. Check your Google Drive link and permissions."
+            )
 
-    return tf.keras.models.load_model(MODEL_PATH, compile=False)
+    return tf.keras.models.load_model(
+        MODEL_PATH,
+        compile=False
+    )
 
 
-# Load model safely
+# Load model
 try:
     model = load_model()
     st.success("Trained model loaded successfully!")
+
 except Exception as e:
     st.error("Unable to load the trained model.")
     st.exception(e)
@@ -52,6 +60,7 @@ except Exception as e:
 
 # Prediction function
 def predict(image):
+
     image = image.convert("RGB")
     image = image.resize((IMG_SIZE, IMG_SIZE))
 
@@ -66,13 +75,14 @@ def predict(image):
     return CLASS_NAMES[predicted_index], confidence
 
 
-# Image upload
+# Image uploader
 uploaded_file = st.file_uploader(
     "Upload retinal image",
     type=["jpg", "jpeg", "png"]
 )
 
 if uploaded_file is not None:
+
     image = Image.open(uploaded_file)
 
     st.image(
@@ -82,18 +92,21 @@ if uploaded_file is not None:
     )
 
     if st.button("Predict", type="primary"):
+
         with st.spinner("Analyzing retinal image..."):
             result, confidence = predict(image)
 
         st.subheader("Prediction Result")
 
         if result == "DR":
-            st.error(f"⚠️ Diabetic Retinopathy Detected")
+            st.error("⚠️ Diabetic Retinopathy Detected")
         else:
             st.success("✅ No Diabetic Retinopathy Detected")
 
         st.write(f"Confidence: {confidence * 100:.2f}%")
 
+
+# Medical disclaimer
 st.warning(
     "⚠️ This application is for educational purposes only "
     "and is not a substitute for professional medical diagnosis."
