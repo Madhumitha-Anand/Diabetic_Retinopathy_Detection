@@ -1,7 +1,7 @@
 
 streamlit
-tensorflow-cpu==2.11.0
-numpy
+tensorflow-cpu==2.15.1
+numpy<2
 pillow
 gdown
 h5py
